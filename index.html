@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Mama Day 💖</title>
+
+<link rel="icon"
+href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌹</text></svg>">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background: linear-gradient(135deg, #ffb6d9, #ffd6f5, #ffe8c8);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      position:relative;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 40px;
+      width: 90%;
+      max-width: 650px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      animation: float 3s ease-in-out infinite;
+      z-index:2;
+      position:relative;
+    }
+
+    @keyframes float{
+      0%,100%{ transform: translateY(0px);}
+      50%{ transform: translateY(-10px);}
+    }
+
+    h1{
+      font-size: 3rem;
+      color:#ff2f7b;
+      margin-bottom:15px;
+    }
+
+    h2{
+      color:#8a2be2;
+      margin-bottom:20px;
+      font-size:2rem;
+    }
+
+    p{
+      font-size:1.3rem;
+      color:#444;
+      margin-bottom:25px;
+      line-height:1.6;
+    }
+
+    button{
+      background:#ff4f93;
+      color:white;
+      border:none;
+      padding:15px 30px;
+      border-radius:50px;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(255,79,147,0.4);
+    }
+
+    button:hover{
+      transform:scale(1.08);
+      background:#ff2f7b;
+    }
+
+    .falling{
+      position:absolute;
+      top:-10vh;
+      user-select:none;
+      pointer-events:none;
+      z-index:1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall{
+      0%{
+        transform:translateY(0vh) rotate(0deg);
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    .message{
+      margin-top:20px;
+      font-size:1.5rem;
+      color:#ff2f7b;
+      min-height:50px;
+      font-weight:bold;
+    }
+
+    .sparkle{
+      position:absolute;
+      width:6px;
+      height:6px;
+      background:white;
+      border-radius:50%;
+      animation:sparkle 2s linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes sparkle{
+      0%{
+        transform:translateY(0px) scale(0.5);
+        opacity:0;
+      }
+      50%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-20px) scale(1.5);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>🌸 Happy Mama Day 🌸</h1>
+    <h2>Ruv Mama 💖</h2>
+
+    <p>
+      Dear Mama,<br><br>
+      Thank you for everything you do every day for us,
+      and we miss and ruv you so much.<br><br>
+      Ruv from <strong>Tajo</strong> 💕
+    </p>
+
+    <button onclick="showLove()">
+      Click for Surprise ✨
+    </button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const messages = [
+      "You are the best mama ever 💕",
+      "Tajo ruvs you totemo beaucoup 🌸",
+      "Happy Mama's Day 💖",
+      "I ruv you so much mama 💋",
+      "Rubbies ruv you ❤️",
+      "We miss you so much 🌷"
+    ];
+
+    const floatingThings = [
+      "💖",
+      "💘",
+      "💕",
+      "💗",
+      "🌹",
+      "🌸",
+      "💐",
+      "🌷",
+      "✨",
+      "❤️"
+    ];
+
+    function showLove(){
+
+      const random =
+        messages[Math.floor(Math.random() * messages.length)];
+
+      document.getElementById("message").innerText = random;
+
+      createFallingLove();
+    }
+
+    function createFallingLove(){
+
+      for(let i = 0; i < 40; i++){
+
+        const item = document.createElement("div");
+        item.classList.add("falling");
+
+        item.innerHTML =
+          floatingThings[
+            Math.floor(Math.random() * floatingThings.length)
+          ];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.fontSize =
+          (Math.random() * 30 + 20) + "px";
+
+        item.style.animationDuration =
+          (Math.random() * 4 + 3) + "s";
+
+        item.style.opacity = Math.random();
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+          item.remove();
+        }, 7000);
+      }
+
+      createSparkles();
+    }
+
+    function createSparkles(){
+
+      for(let i = 0; i < 25; i++){
+
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+
+        sparkle.style.animationDuration =
+          (Math.random() * 2 + 1) + "s";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+          sparkle.remove();
+        }, 3000);
+      }
+    }
+
+    // Gentle automatic floating hearts from top
+    setInterval(() => {
+
+      const auto = document.createElement("div");
+      auto.classList.add("falling");
+
+      auto.innerHTML =
+        floatingThings[
+          Math.floor(Math.random() * floatingThings.length)
+        ];
+
+      auto.style.left = Math.random() * 100 + "vw";
+
+      auto.style.fontSize =
+        (Math.random() * 20 + 15) + "px";
+
+      auto.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+      document.body.appendChild(auto);
+
+      setTimeout(() => {
+        auto.remove();
+      }, 10000);
+
+    }, 500);
+
+  </script>
+
+</body>
+</html>
